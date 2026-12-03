@@ -1,0 +1,187 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Noto Sans JP", sans-serif;
+  background: #101a2b;
+  color: #f7f8fb;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(49 76 117 / 28%), transparent 58%),
+    #101a2b;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(100%, 960px);
+}
+
+.game-header,
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.game-header {
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #8ca2c0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  letter-spacing: 0.02em;
+}
+
+.coin-count {
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+  color: #ffd76b;
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.game-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 16px;
+  background: #8bd3ef;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 30%);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.game-message {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 9px 15px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(17 33 54 / 76%);
+  color: white;
+  font-size: clamp(0.72rem, 2.2vw, 0.9rem);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.game-footer {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 15px;
+  color: #bdc9d9;
+  font-size: 0.82rem;
+}
+
+.game-footer p {
+  margin: 0;
+}
+
+kbd {
+  padding: 3px 7px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 5px;
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+#restart,
+.touch-controls button {
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 9px;
+  background: #253751;
+  color: white;
+  cursor: pointer;
+  touch-action: none;
+}
+
+#restart {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+
+#restart:hover,
+.touch-controls button:hover {
+  background: #344b6b;
+}
+
+.touch-controls {
+  display: none;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.touch-controls div {
+  display: flex;
+  gap: 10px;
+}
+
+.touch-controls button {
+  min-width: 58px;
+  min-height: 48px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.touch-controls button[data-control="jump"] {
+  padding: 0 18px;
+  font-size: 0.9rem;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  body {
+    align-content: start;
+    padding: 22px 12px;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+
+  .game-footer {
+    gap: 9px 14px;
+    font-size: 0.74rem;
+  }
+}

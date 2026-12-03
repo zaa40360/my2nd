@@ -1,11 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    ようこそ私のページへ
-</body>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17253d" />
+    <title>ちいさな冒険 - 横スクロールアクション</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">SIDE-SCROLLING MINI GAME</p>
+          <h1>ちいさな冒険</h1>
+        </div>
+        <p id="coin-count" class="coin-count" aria-live="polite">コイン 0 / 3</p>
+      </header>
+
+      <div class="game-frame">
+        <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム"></canvas>
+        <p id="game-message" class="game-message" aria-live="polite">
+          コインを3枚集めて、ゴールを目指そう！
+        </p>
+      </div>
+
+      <section class="game-footer" aria-label="操作方法">
+        <p><kbd>←</kbd> <kbd>→</kbd> または <kbd>A</kbd> <kbd>D</kbd> で移動</p>
+        <p><kbd>Space</kbd> / <kbd>↑</kbd> でジャンプ</p>
+        <button id="restart" type="button">最初から</button>
+      </section>
+
+      <div class="touch-controls" aria-label="タッチ操作">
+        <div>
+          <button type="button" data-control="left" aria-label="左へ">←</button>
+          <button type="button" data-control="right" aria-label="右へ">→</button>
+        </div>
+        <button type="button" data-control="jump" aria-label="ジャンプ">ジャンプ</button>
+      </div>
+    </main>
+  </body>
 </html>
